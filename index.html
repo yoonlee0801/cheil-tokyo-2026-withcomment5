@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheil 도쿄 연수 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#fff;color:#111}
+nav{background:#111;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;position:sticky;top:0;z-index:200}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo svg{width:64px;height:22px}
+.nav-logo span{color:#fff;font-size:13px;font-weight:600;letter-spacing:.04em;border-left:1px solid #444;padding-left:10px;margin-left:2px}
+nav ul{display:flex;gap:1.4rem;list-style:none}
+nav ul a{color:rgba(255,255,255,.6);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.04em;transition:color .2s}
+nav ul a:hover{color:#fff}
+.hero{background:#111;padding:5.5rem 2rem 4.5rem;text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:#29A8E0;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 14px;border-radius:20px;margin-bottom:1.8rem}
+.hero h1{font-size:3rem;font-weight:800;color:#fff;line-height:1.18;margin-bottom:.8rem}
+.hero h1 em{color:#29A8E0;font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:3rem;max-width:540px;margin-left:auto;margin-right:auto}
+.hero-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:13px;font-weight:600;padding:8px 20px;border-radius:30px}
+.pill span{color:#29A8E0;margin-right:5px}
+.section{padding:4rem 2rem;max-width:860px;margin:0 auto}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:#29A8E0;margin-bottom:.5rem}
+.sec-title{font-size:1.6rem;font-weight:800;color:#111;margin-bottom:.4rem}
+.sec-bar{width:32px;height:3px;background:#29A8E0;margin-bottom:2rem}
+.day-nav{display:flex;gap:8px;margin-bottom:2rem;flex-wrap:wrap}
+.day-btn{padding:9px 20px;border-radius:24px;border:1.5px solid #ddd;background:#fff;font-size:13px;font-weight:700;cursor:pointer;color:#555;transition:all .2s}
+.day-btn.on{background:#111;color:#fff;border-color:#111}
+.day-panel{display:none}
+.day-panel.on{display:block}
+.day-header{background:#111;color:#fff;border-radius:14px;padding:1.4rem 1.6rem;margin-bottom:1.4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.day-header h3{font-size:1.1rem;font-weight:800}
+.day-header .route{font-size:12px;color:rgba(255,255,255,.5);margin-top:3px}
+.day-header .transport{font-size:12px;background:#29A8E0;color:#fff;padding:4px 12px;border-radius:12px;font-weight:700}
+.tl-row{display:grid;grid-template-columns:68px 12px 1fr;gap:0 14px;margin-bottom:10px;align-items:stretch}
+.tl-time{font-size:12px;font-weight:700;color:#888;padding-top:13px;text-align:right;white-space:nowrap}
+.tl-line{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:#29A8E0;flex-shrink:0;margin-top:12px}
+.tl-dot.big{background:#111;width:14px;height:14px;margin-top:11px}
+.tl-connector{flex:1;width:2px;background:#e8e8e8;margin:2px 0}
+.tl-card{background:#fff;border:1px solid #ebebeb;border-radius:12px;padding:12px 14px;transition:border-color .2s}
+.tl-card:hover{border-color:#29A8E0}
+.tl-card .ttl{font-size:14px;font-weight:700;color:#111;line-height:1.3}
+.tl-card .loc{font-size:12px;color:#999;margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tl-card .loc a{color:#29A8E0;text-decoration:none;font-weight:600;font-size:11px;border:1px solid #29A8E0;padding:2px 7px;border-radius:8px;display:inline-flex;align-items:center;gap:3px}
+.tl-card .loc a:hover{background:#29A8E0;color:#fff}
+.tl-card .dur{font-size:11px;color:#bbb;margin-top:2px}
+.tl-card .note{font-size:12px;color:#555;margin-top:6px;line-height:1.5;border-left:2px solid #29A8E0;padding-left:8px}
+.badge-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.bdg{font-size:11px;font-weight:700;padding:2px 9px;border-radius:8px}
+.bdg-blue{background:#E6F4FB;color:#0C6FA8}
+.bdg-dark{background:#111;color:#fff}
+.bdg-sky{background:#29A8E0;color:#fff}
+
+/* 방문지 */
+.day-section-label{display:flex;align-items:center;gap:10px;margin:2rem 0 1rem}
+.day-section-label .day-badge{background:#111;color:#fff;font-size:11px;font-weight:800;padding:4px 14px;border-radius:20px;letter-spacing:.04em}
+.day-section-label .day-title{font-size:14px;font-weight:700;color:#555}
+.day-section-label hr{flex:1;border:none;border-top:1px solid #eee}
+.spot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:1rem}
+.spot-card{border:1px solid #ebebeb;border-radius:14px;overflow:hidden;transition:border-color .2s;cursor:pointer}
+.spot-card:hover{border-color:#29A8E0}
+.spot-img{width:100%;height:150px;object-fit:cover;display:block;background:#f4f4f4}
+.spot-img-ph{width:100%;height:150px;background:#f4f4f4;display:flex;align-items:center;justify-content:center;font-size:13px;color:#bbb;font-weight:600}
+.spot-body{padding:14px}
+.spot-num{font-size:10px;font-weight:700;color:#29A8E0;letter-spacing:.06em;margin-bottom:4px}
+.spot-body h4{font-size:14px;font-weight:800;color:#111;margin-bottom:5px}
+.spot-body p{font-size:12px;color:#777;line-height:1.6}
+.spot-link{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#29A8E0;text-decoration:none;margin-top:8px;border:1px solid #29A8E0;padding:4px 10px;border-radius:8px}
+.spot-link:hover{background:#29A8E0;color:#fff}
+.comment-btn{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#555;text-decoration:none;margin-top:8px;margin-left:6px;border:1px solid #ddd;padding:4px 10px;border-radius:8px;background:#fff;cursor:pointer}
+.comment-btn:hover{border-color:#111;color:#111}
+.comment-count{background:#29A8E0;color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:10px;margin-left:3px}
+
+/* 댓글 모달 */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column}
+.modal-header{padding:1.2rem 1.5rem;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1;border-radius:20px 20px 0 0}
+.modal-header h3{font-size:15px;font-weight:800;color:#111}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:#888;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.modal-close:hover{background:#f0f0f0}
+.modal-body{padding:1.5rem;flex:1}
+.modal-spot-info{display:flex;align-items:center;gap:10px;background:#f8f8f8;border-radius:12px;padding:12px;margin-bottom:1.2rem}
+.modal-spot-img{width:56px;height:44px;object-fit:cover;border-radius:8px;background:#eee;flex-shrink:0}
+.modal-spot-name{font-size:14px;font-weight:800;color:#111}
+.modal-spot-num{font-size:11px;color:#29A8E0;font-weight:600;margin-bottom:2px}
+
+/* 댓글 작성 폼 */
+.comment-form{background:#f8f8f8;border-radius:14px;padding:1.2rem;margin-bottom:1.5rem}
+.form-title{font-size:13px;font-weight:800;color:#111;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.form-title span{background:#29A8E0;color:#fff;font-size:10px;padding:2px 8px;border-radius:6px}
+.form-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.form-input{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:8px;font-size:12px;font-family:inherit;background:#fff;color:#111}
+.form-input:focus{outline:none;border-color:#29A8E0}
+.form-textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:12px;font-family:inherit;resize:vertical;min-height:80px;background:#fff;color:#111;margin-bottom:8px}
+.form-textarea:focus{outline:none;border-color:#29A8E0}
+.form-file-label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#555;border:1px dashed #ddd;padding:7px 14px;border-radius:8px;cursor:pointer;background:#fff;margin-bottom:8px}
+.form-file-label:hover{border-color:#29A8E0;color:#29A8E0}
+.form-file{display:none}
+.form-preview{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.form-preview img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid #eee}
+.submit-btn{width:100%;padding:10px;background:#111;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+.submit-btn:hover{background:#29A8E0}
+.submit-btn:disabled{background:#ccc;cursor:default}
+
+/* 댓글 목록 */
+.comments-list{display:flex;flex-direction:column;gap:12px}
+.comment-item{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px}
+.comment-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.comment-org{font-size:11px;font-weight:700;color:#29A8E0;background:#E6F4FB;padding:2px 8px;border-radius:6px}
+.comment-name{font-size:13px;font-weight:800;color:#111}
+.comment-title{font-size:11px;color:#888}
+.comment-date{font-size:10px;color:#bbb;margin-left:auto}
+.comment-text{font-size:13px;color:#333;line-height:1.7;margin-bottom:8px}
+.comment-imgs{display:flex;flex-wrap:wrap;gap:6px}
+.comment-imgs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #eee;cursor:pointer}
+.no-comments{text-align:center;padding:2rem;color:#bbb;font-size:13px}
+.loading-comments{text-align:center;padding:1.5rem;color:#aaa;font-size:13px}
+
+/* 이미지 전체화면 */
+.img-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.9);z-index:2000;align-items:center;justify-content:center;cursor:pointer}
+.img-overlay.open{display:flex}
+.img-overlay img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px}
+
+.flight-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1rem}
+.flight-card{background:#111;color:#fff;border-radius:14px;padding:1.2rem 1.4rem}
+.flight-card .dir{font-size:10px;font-weight:700;letter-spacing:.1em;color:#29A8E0;margin-bottom:.5rem}
+.flight-cities{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:800}
+.flight-arr{color:#29A8E0;font-size:14px}
+.flight-info{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px}
+.flight-no{font-size:11px;font-weight:700;background:#29A8E0;color:#fff;padding:3px 10px;border-radius:8px;margin-top:8px;display:inline-block}
+footer{background:#111;color:rgba(255,255,255,.4);text-align:center;padding:2.5rem 2rem;font-size:12px}
+footer strong{color:rgba(255,255,255,.75)}
+@media(max-width:600px){.hero h1{font-size:2rem}.flight-wrap{grid-template-columns:1fr}.tl-row{grid-template-columns:54px 10px 1fr}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 100 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="24" font-size="26" font-weight="900" fill="#ffffff" font-family="Arial, sans-serif">Cheil</text>
+    </svg>
+    <span>도쿄 연수 2026</span>
+  </div>
+  <ul>
+    <li><a href="#schedule">일정</a></li>
+    <li><a href="#spots">방문지</a></li>
+    <li><a href="#flight">항공·숙박</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">2026 협력사 해외연수</div>
+  <h1>제일기획 우수 협력사<br><em>일본 도쿄</em> 연수 프로그램</h1>
+  <p class="hero-sub">AI EXPO TOKYO 2026 참가 및 도쿄 디자인·아트 최전선 탐방<br>4월 14일(화) — 17일(금), 3박 4일</p>
+  <div class="hero-pills">
+    <div class="pill"><span>&#128197;</span>4월 14 – 17일</div>
+    <div class="pill"><span>&#9992;</span>김포 ↔ 하네다</div>
+    <div class="pill"><span>&#127981;</span>AI EXPO TOKYO</div>
+    <div class="pill"><span>&#127968;</span>17개 방문 스팟</div>
+  </div>
+</div>
+
+<section class="section" id="schedule">
+  <div class="sec-label">SCHEDULE</div>
+  <div class="sec-title">세부 일정</div>
+  <div class="sec-bar"></div>
+  <div class="day-nav">
+    <button class="day-btn on" onclick="showDay(0,this)">DAY 1  4/14 화</button>
+    <button class="day-btn" onclick="showDay(1,this)">DAY 2  4/15 수</button>
+    <button class="day-btn" onclick="showDay(2,this)">DAY 3  4/16 목</button>
+    <button class="day-btn" onclick="showDay(3,this)">DAY 4  4/17 금</button>
+  </div>
+  <div class="day-panel on" id="d0">
+    <div class="day-header"><div><h3>DAY 1 — 4월 14일 (화)</h3><div class="route">서울 → 도쿄 | 입국 + 다카나와 · 다이칸야마 · 시부야</div></div><div class="transport">JAL JL90</div></div>
+    <div class="tl">
+      <div class="tl-row"><div class="tl-time">07:30</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">김포공항 국제선 출발 게이트 집결</div><div class="loc"><a href="https://maps.google.com/?q=김포국제공항" target="_blank">&#128205; Google Maps</a></div><div class="dur">개인 수속 후 07:30까지 출발 게이트 집결</div><div class="note">도착 후 단체 카톡방에 메시지 남겨주세요.</div><div class="badge-row"><span class="bdg bdg-dark">출국 준비</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">08:00</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">서울/김포 → 도쿄/하네다 이동</div><div class="dur">비행 2시간 15분</div><div class="badge-row"><span class="bdg bdg-sky">JAL JL90</span><span class="bdg bdg-blue">10:15 하네다 도착</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">10:15</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">하네다 도착 및 입국 수속</div><div class="loc"><a href="https://maps.google.com/?q=Tokyo+Haneda+Airport" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 30분</div></div></div>
+      <div class="tl-row"><div class="tl-time">11:00</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 공항 → 다카나와 게이트웨이</div><div class="dur">전세버스 30분</div></div></div>
+      <div class="tl-row"><div class="tl-time">11:30</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">중식</div><div class="loc">다카나와 게이트웨이 시티 내</div><div class="dur">소요 1시간</div></div></div>
+      <div class="tl-row"><div class="tl-time">12:30</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">다카나와 게이트웨이 시티 관람</div><div class="loc"><a href="https://maps.google.com/?q=Takanawa+Gateway+City+Tokyo" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 2시간 | LiSH, Mon Takanawa, NEWoMAN Takanawa 등</div><div class="note">JR East의 미래형 스마트시티. 로봇·AI 기반 도시 기술 실증 공간 체험.</div><div class="badge-row"><span class="bdg bdg-blue">스마트시티</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">14:30</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 다카나와 → 다이칸야마</div><div class="dur">전세버스 10분</div></div></div>
+      <div class="tl-row"><div class="tl-time">14:50</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">다이칸야마 T사이트 방문</div><div class="loc"><a href="https://maps.google.com/?q=Daikanyama+T-Site+Tokyo" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 1시간</div><div class="note">서적·라이프스타일·카페가 결합된 큐레이션형 복합 문화공간.</div><div class="badge-row"><span class="bdg bdg-blue">공간 브랜딩</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">15:50</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 다이칸야마 → 시부야</div><div class="dur">도보 및 전세버스 10분</div></div></div>
+      <div class="tl-row"><div class="tl-time">16:00</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">시부야 미야시타 파크 방문</div><div class="loc"><a href="https://maps.app.goo.gl/KK8cAWtaxw12VRuK7" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 1시간 30분</div><div class="note">옥상 공원과 상업시설을 결합한 수직형 도시 공간 디자인.</div><div class="badge-row"><span class="bdg bdg-blue">공간 브랜딩</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">17:30</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 시부야 → 도쿄돔 호텔</div><div class="dur">전세버스</div></div></div>
+      <div class="tl-row"><div class="tl-time">18:00</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">도쿄돔시티 호텔 체크인</div><div class="loc"><a href="https://maps.google.com/?q=Tokyo+Dome+Hotel" target="_blank">&#128205; Google Maps</a></div></div></div>
+      <div class="tl-row"><div class="tl-time">18:40</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">특강 — 몰입형 경험마케팅 &amp; 일본 비즈니스 인사이트</div><div class="dur">소요 1시간 | 시티호퍼스 이동진 대표</div><div class="badge-row"><span class="bdg bdg-sky">특강</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">19:40</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">석식</div><div class="dur">소요 1시간</div></div></div>
+      <div class="tl-row"><div class="tl-time">20:40</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">개별 휴식</div></div></div>
+    </div>
+  </div>
+  <div class="day-panel" id="d1">
+    <div class="day-header"><div><h3>DAY 2 — 4월 15일 (수)</h3><div class="route">도쿄돔 → 오다이바 AI EXPO → 미라이칸</div></div><div class="transport">택시 및 도보</div></div>
+    <div class="tl">
+      <div class="tl-row"><div class="tl-time">08:30</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">호텔 집결 — 도쿄돔시티 호텔 체크아웃</div></div></div>
+      <div class="tl-row"><div class="tl-time">08:30</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">도쿄돔시티 관람</div><div class="loc"><a href="https://maps.google.com/?q=Tokyo+Dome+City" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 1시간 30분</div><div class="badge-row"><span class="bdg bdg-blue">엔터테인먼트</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">10:00</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 도쿄돔 → 도쿄 빅사이트</div><div class="dur">택시 1시간</div></div></div>
+      <div class="tl-row"><div class="tl-time">11:00</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">AI / Humanoid Robot EXPO TOKYO 참관 (오전)</div><div class="loc"><a href="https://maps.google.com/?q=Tokyo+Big+Sight" target="_blank">&#128205; 도쿄 빅사이트</a></div><div class="dur">소요 1시간 | 무료 입장</div><div class="badge-row"><span class="bdg bdg-sky">메인 전시</span><span class="bdg bdg-dark">무료 입장</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">12:00</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">중식</div><div class="loc">전시장 내 자유 식사 | 수이카 카드 사용</div><div class="note">컨퍼런스 청취 병행 — 12:30 AI시대 인재·조직 개혁 세션 / 15:20 Web3·NFT 비즈니스 활용 세션</div></div></div>
+      <div class="tl-row"><div class="tl-time">13:00</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">AI / Humanoid Robot EXPO TOKYO 참관 (오후)</div><div class="loc"><a href="https://maps.google.com/?q=Tokyo+Big+Sight" target="_blank">&#128205; 도쿄 빅사이트</a></div><div class="dur">소요 1시간 30분</div><div class="badge-row"><span class="bdg bdg-sky">컨퍼런스 포함</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">14:30</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 빅사이트 → 오다이바 미라이칸</div><div class="dur">유리카모메 10분</div></div></div>
+      <div class="tl-row"><div class="tl-time">14:40</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">Miraikan (국립 미래과학관) 관람</div><div class="loc"><a href="https://maps.google.com/?q=Miraikan+National+Museum+of+Emerging+Science+and+Innovation" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 2시간</div><div class="badge-row"><span class="bdg bdg-blue">미래기술</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">16:40</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 미라이칸 → 석식 장소</div><div class="dur">택시 30분</div></div></div>
+      <div class="tl-row"><div class="tl-time">17:10</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">석식</div><div class="dur">소요 2시간</div></div></div>
+      <div class="tl-row"><div class="tl-time">19:10</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">호텔 복귀 — 친잔소 체크인 &amp; 개별 휴식</div></div></div>
+    </div>
+  </div>
+  <div class="day-panel" id="d2">
+    <div class="day-header"><div><h3>DAY 3 — 4월 16일 (목)</h3><div class="route">롯폰기 → 아자부다이 → 긴자 → 제일기획 법인 네트워킹</div></div><div class="transport">택시 및 도보</div></div>
+    <div class="tl">
+      <div class="tl-row"><div class="tl-time">09:00</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">호텔 집결 — 롯폰기 이동 출발</div><div class="dur">택시 20분</div></div></div>
+      <div class="tl-row"><div class="tl-time">09:20</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">21_21 디자인 사이트 · 국립신미술관 방문</div><div class="loc"><a href="https://maps.google.com/?q=21_21+Design+Sight+Tokyo" target="_blank">&#128205; 21_21</a>&nbsp;<a href="https://maps.google.com/?q=National+Art+Center+Tokyo" target="_blank">&#128205; 국립신미술관</a></div><div class="dur">소요 2시간 | 21_21: 1,600엔 / 국립신미술관: 무료</div><div class="badge-row"><span class="bdg bdg-blue">디자인·건축</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">11:20</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">중식</div><div class="dur">소요 1시간</div></div></div>
+      <div class="tl-row"><div class="tl-time">12:20</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 롯폰기 → 아자부다이힐즈</div><div class="dur">도보 10분</div></div></div>
+      <div class="tl-row"><div class="tl-time">12:30</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">teamLab Borderless 방문</div><div class="loc"><a href="https://maps.google.com/?q=teamLab+Borderless+Azabudai+Hills" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 2시간 | 3,600엔</div><div class="badge-row"><span class="bdg bdg-sky">디지털아트</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">14:30</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">아자부다이 힐즈 방문</div><div class="loc"><a href="https://maps.app.goo.gl/BdS9GbhA1Zj6xKdw9" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 1시간 30분</div><div class="badge-row"><span class="bdg bdg-blue">도시개발</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">16:00</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 아자부다이 → 긴자</div><div class="dur">택시 30분</div></div></div>
+      <div class="tl-row"><div class="tl-time">16:30</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">긴자 아트 아쿠아리움 관람</div><div class="loc"><a href="https://maps.google.com/?q=Art+Aquarium+Museum+Ginza+Tokyo" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 1시간 | 미쓰코시 긴자 8F | 2,500엔</div><div class="badge-row"><span class="bdg bdg-blue">헤리티지×테크</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">17:30</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">긴자 Lifestyle Hot Spot 방문</div><div class="loc"><a href="https://maps.google.com/?q=Ginza+Six+Tokyo" target="_blank">&#128205; GINZA SIX</a>&nbsp;<a href="https://maps.app.goo.gl/ETQSSqfarkv8whwXA" target="_blank">&#128205; MUJI</a>&nbsp;<a href="https://maps.google.com/?q=Itoya+Ginza" target="_blank">&#128205; Itoya</a></div><div class="dur">소요 1시간 | 긴자식스 → 무지 → 이토야</div><div class="badge-row"><span class="bdg bdg-blue">리테일</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">18:30</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 긴자 → 츠키지 (도보)</div><div class="dur">도보 15분</div></div></div>
+      <div class="tl-row"><div class="tl-time">18:45</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">석식 — 제일기획 일본 법인장 네트워크 미팅</div><div class="loc"><a href="https://maps.google.com/?q=Tsukiji+Tokyo" target="_blank">&#128205; 츠키지</a></div><div class="dur">소요 1시간 30분 | 일식 (참치)</div><div class="badge-row"><span class="bdg bdg-sky">네트워킹</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">20:15</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">호텔 복귀 (택시) &amp; 개별 휴식</div><div class="dur">츠키지 → 친잔소 15분</div></div></div>
+    </div>
+  </div>
+  <div class="day-panel" id="d3">
+    <div class="day-header"><div><h3>DAY 4 — 4월 17일 (금)</h3><div class="route">후타코타마가와 → 하라주쿠 → 오모테산도 → 귀국</div></div><div class="transport">전세버스 / JAL JL95</div></div>
+    <div class="tl">
+      <div class="tl-row"><div class="tl-time">10:00</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">호텔 로비 집결 &amp; 체크아웃</div></div></div>
+      <div class="tl-row"><div class="tl-time">10:00</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 호텔 → 후타코타마가와</div><div class="dur">소요 1시간</div></div></div>
+      <div class="tl-row"><div class="tl-time">11:00</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">후타코타마가와 라이즈 스타야 가전 등 탐방</div><div class="loc"><a href="https://maps.google.com/?q=Futakotamagawa+Rise+Shopping+Center" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 1시간 30분</div><div class="badge-row"><span class="bdg bdg-blue">리테일 혁신</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">12:30</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 후타코타마가와 → 하라주쿠</div><div class="dur">전세버스 40분</div></div></div>
+      <div class="tl-row"><div class="tl-time">13:10</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card">
+        <div class="ttl">중식</div>
+        <div class="loc">하라주쿠 인근 자유 식사</div>
+        <div class="dur">소요 1시간</div>
+        <div class="note">아래 후보지 중 선택하여 자유롭게 이용해 주세요.</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:7px">
+          <div style="background:#f8f8f8;border-radius:9px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><div style="font-size:12px;font-weight:700;color:#111">AFURI Omotesando</div><div style="font-size:11px;color:#888;margin-top:2px">일식 (라멘) · 1,200~1,800엔</div></div><a href="https://share.google/7hbaJjmRACDeVFtX5" target="_blank" style="font-size:11px;font-weight:700;color:#29A8E0;text-decoration:none;border:1px solid #29A8E0;padding:3px 9px;border-radius:7px;white-space:nowrap">&#128205; 지도</a></div>
+          <div style="background:#f8f8f8;border-radius:9px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><div style="font-size:12px;font-weight:700;color:#111">Maisen Aoyama Honten</div><div style="font-size:11px;color:#888;margin-top:2px">일식 (돈카츠) · 1,500~2,500엔</div></div><a href="https://maps.app.goo.gl/6mVgeHFJ61aYV5Me6" target="_blank" style="font-size:11px;font-weight:700;color:#29A8E0;text-decoration:none;border:1px solid #29A8E0;padding:3px 9px;border-radius:7px;white-space:nowrap">&#128205; 지도</a></div>
+          <div style="background:#f8f8f8;border-radius:9px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><div style="font-size:12px;font-weight:700;color:#111">Shabu-Shabu Yamawarau Omotesando</div><div style="font-size:11px;color:#888;margin-top:2px">일식 (샤부샤부) · 2,000~3,000엔</div></div><a href="https://maps.app.goo.gl/VsWaUuhChpSVN2ho6" target="_blank" style="font-size:11px;font-weight:700;color:#29A8E0;text-decoration:none;border:1px solid #29A8E0;padding:3px 9px;border-radius:7px;white-space:nowrap">&#128205; 지도</a></div>
+          <div style="background:#f8f8f8;border-radius:9px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><div style="font-size:12px;font-weight:700;color:#111">멘 치라시</div><div style="font-size:11px;color:#888;margin-top:2px">일식 (우동) · 1,500~2,000엔</div></div><a href="https://maps.app.goo.gl/gQTUpm2Wno7cHNsp9" target="_blank" style="font-size:11px;font-weight:700;color:#29A8E0;text-decoration:none;border:1px solid #29A8E0;padding:3px 9px;border-radius:7px;white-space:nowrap">&#128205; 지도</a></div>
+          <div style="background:#f8f8f8;border-radius:9px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><div style="font-size:12px;font-weight:700;color:#111">오꼬노미야끼 야이야이</div><div style="font-size:11px;color:#888;margin-top:2px">일식 (오코노미야끼) · 1,500~2,000엔</div></div><a href="https://maps.app.goo.gl/nXqruouUMYK5wXhW7" target="_blank" style="font-size:11px;font-weight:700;color:#29A8E0;text-decoration:none;border:1px solid #29A8E0;padding:3px 9px;border-radius:7px;white-space:nowrap">&#128205; 지도</a></div>
+        </div>
+      </div></div>
+      <div class="tl-row"><div class="tl-time">14:10</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">하라주쿠 갤럭시 스튜디오, 하라카도, 오모테산도 힐즈 방문</div><div class="loc"><a href="https://maps.google.com/?q=Galaxy+Harajuku+Studio" target="_blank">&#128205; 갤럭시</a>&nbsp;<a href="https://maps.google.com/?q=Harakado+Tokyo" target="_blank">&#128205; 하라카도</a>&nbsp;<a href="https://maps.google.com/?q=Omotesando+Hills" target="_blank">&#128205; 오모테산도 힐즈</a></div><div class="dur">소요 1시간 50분</div><div class="badge-row"><span class="bdg bdg-blue">체험마케팅</span><span class="bdg bdg-blue">건축브랜딩</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">16:00</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">이동 — 오모테산도 → 하네다 공항</div><div class="dur">전세버스 40분</div></div></div>
+      <div class="tl-row"><div class="tl-time">16:40</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">하네다 공항 도착 및 수속 대기</div><div class="loc"><a href="https://maps.google.com/?q=Tokyo+Haneda+Airport" target="_blank">&#128205; Google Maps</a></div><div class="dur">소요 2시간 15분</div></div></div>
+      <div class="tl-row"><div class="tl-time">18:55</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">도쿄/하네다 → 서울/김포 이동</div><div class="dur">비행 2시간 25분</div><div class="badge-row"><span class="bdg bdg-sky">JAL JL95</span><span class="bdg bdg-blue">21:15 김포 도착</span></div></div></div>
+      <div class="tl-row"><div class="tl-time">21:15</div><div class="tl-line"><div class="tl-dot big"></div><div class="tl-connector"></div></div><div class="tl-card"><div class="ttl">김포공항 도착 &amp; 개별 해산</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="spots">
+  <div class="sec-label">VISIT SPOTS</div>
+  <div class="sec-title">주요 방문지</div>
+  <div class="sec-bar"></div>
+
+  <div class="day-section-label">
+    <div class="day-badge">DAY 1 · 4월 14일 (화)</div>
+    <div class="day-title">Lifestyle Marketing Insight Day</div>
+    <hr>
+  </div>
+  <div class="spot-grid">
+    <div class="spot-card" onclick="openModal('spot01')"><img class="spot-img" src="https://i.ibb.co/bMgW2xN2/01.jpg" alt="다카나와" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">다카나와 게이트웨이</div><div class="spot-body"><div class="spot-num">SPOT 01 — 스마트시티</div><h4>다카나와 게이트웨이 시티</h4><p>JR East 미래형 스마트시티 프로젝트. 쿠마 켄고 설계. 로봇·AI 기반 차세대 도시 기술 실증 공간.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Takanawa+Gateway+City+Tokyo" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot01')">&#128172; 후기 <span class="comment-count" id="cnt-spot01">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot02')"><img class="spot-img" src="https://i.ibb.co/6RtP8Vkx/02.jpg" alt="다이칸야마" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">다이칸야마 T사이트</div><div class="spot-body"><div class="spot-num">SPOT 02 — 공간 브랜딩</div><h4>다이칸야마 T사이트</h4><p>서적·라이프스타일·카페가 결합된 큐레이션형 복합 문화공간. 브랜드 경험 중심의 리테일 설계.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Daikanyama+T-Site+Tokyo" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot02')">&#128172; 후기 <span class="comment-count" id="cnt-spot02">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot03')"><img class="spot-img" src="https://i.ibb.co/3mFPnvZs/03.webp" alt="미야시타" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">미야시타 파크</div><div class="spot-body"><div class="spot-num">SPOT 03 — 공간 브랜딩</div><h4>시부야 미야시타 파크</h4><p>옥상 공원과 상업시설을 결합한 수직형 도시 공간. SNS 중심 포토스팟 동선 설계.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.app.goo.gl/KK8cAWtaxw12VRuK7" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot03')">&#128172; 후기 <span class="comment-count" id="cnt-spot03">0</span></button></div></div></div>
+  </div>
+
+  <div class="day-section-label">
+    <div class="day-badge">DAY 2 · 4월 15일 (수)</div>
+    <div class="day-title">AI / Tech Insight Day</div>
+    <hr>
+  </div>
+  <div class="spot-grid">
+    <div class="spot-card" onclick="openModal('spot04')"><img class="spot-img" src="https://i.ibb.co/tpdHj0Vg/04.jpg" alt="도쿄돔" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">도쿄돔시티</div><div class="spot-body"><div class="spot-num">SPOT 04 — 엔터테인먼트</div><h4>도쿄돔시티</h4><p>스포츠·쇼핑·레저가 결합된 복합 도심형 엔터테인먼트 공간. 체류형 소비 공간 전략.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Tokyo+Dome+City" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot04')">&#128172; 후기 <span class="comment-count" id="cnt-spot04">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot05')"><img class="spot-img" src="https://i.ibb.co/PvVY9zY1/05.jpg" alt="AI EXPO" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">AI EXPO TOKYO</div><div class="spot-body"><div class="spot-num">SPOT 05 — AI EXPO</div><h4>AI EXPO TOKYO 2026</h4><p>일본 최대 AI 기술 전문 박람회. 253개사 전시, 생성AI·Web3·로봇 컨퍼런스 포함.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Tokyo+Big+Sight" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot05')">&#128172; 후기 <span class="comment-count" id="cnt-spot05">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot06')"><img class="spot-img" src="https://i.ibb.co/6RrBcCn4/06.webp" alt="Miraikan" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">Miraikan</div><div class="spot-body"><div class="spot-num">SPOT 06 — 미래기술</div><h4>Miraikan 국립 미래과학관</h4><p>AI·로봇·우주 체험형 전시. 실제 휴머노이드 로봇 전시. 기술의 사회적 수용성까지.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Miraikan+Tokyo" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot06')">&#128172; 후기 <span class="comment-count" id="cnt-spot06">0</span></button></div></div></div>
+  </div>
+
+  <div class="day-section-label">
+    <div class="day-badge">DAY 3 · 4월 16일 (목)</div>
+    <div class="day-title">Immersive Marketing &amp; Media Art Insight Day</div>
+    <hr>
+  </div>
+  <div class="spot-grid">
+    <div class="spot-card" onclick="openModal('spot07')"><img class="spot-img" src="https://i.ibb.co/5WGCY7g9/07.webp" alt="21_21" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">21_21 DESIGN SIGHT</div><div class="spot-body"><div class="spot-num">SPOT 07 — 디자인</div><h4>21_21 DESIGN SIGHT</h4><p>이세이 미야케 제안·안도 다다오 설계. 일본 디자인 철학과 Design Thinking 관찰.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=21_21+Design+Sight+Roppongi+Tokyo" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot07')">&#128172; 후기 <span class="comment-count" id="cnt-spot07">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot08')"><img class="spot-img" src="https://i.ibb.co/rRJ89RjP/08.jpg" alt="국립신미술관" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">국립신미술관</div><div class="spot-body"><div class="spot-num">SPOT 08 — 현대건축</div><h4>국립신미술관</h4><p>쿠로카와 기쇼 설계. 물결형 유리 파사드와 대형 아트리움. 일본 최대급 전시 플랫폼.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=National+Art+Center+Tokyo+Roppongi" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot08')">&#128172; 후기 <span class="comment-count" id="cnt-spot08">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot09')"><img class="spot-img" src="https://i.ibb.co/wNrt1Npt/09.jpg" alt="teamLab" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">teamLab Borderless</div><div class="spot-body"><div class="spot-num">SPOT 09 — 디지털아트</div><h4>teamLab Borderless</h4><p>실시간 연산·센서·프로젝션 기반의 몰입형 디지털 아트 뮤지엄. AI 기반 체험 마케팅.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=teamLab+Borderless+Azabudai+Hills+Tokyo" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot09')">&#128172; 후기 <span class="comment-count" id="cnt-spot09">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot10')"><img class="spot-img" src="https://i.ibb.co/7JLbQM6J/10.avif" alt="아자부다이" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">아자부다이 힐즈</div><div class="spot-body"><div class="spot-num">SPOT 10 — 도시개발</div><h4>아자부다이 힐즈</h4><p>모리빌딩의 Urban Village 프로젝트. 도시개발·문화콘텐츠·라이프스타일 차세대 브랜딩.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.app.goo.gl/BdS9GbhA1Zj6xKdw9" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot10')">&#128172; 후기 <span class="comment-count" id="cnt-spot10">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot11')"><img class="spot-img" src="https://i.ibb.co/zhgF5mgD/11.png" alt="긴자 아쿠아리움" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">긴자 아트 아쿠아리움</div><div class="spot-body"><div class="spot-num">SPOT 11 — 헤리티지×테크</div><h4>긴자 아트 아쿠아리움</h4><p>금붕어 문화와 디지털 미디어아트의 융합. 에도 헤리티지 × 기술 브랜딩.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Art+Aquarium+Museum+Ginza" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot11')">&#128172; 후기 <span class="comment-count" id="cnt-spot11">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot12')"><img class="spot-img" src="https://i.ibb.co/gZZjB84r/12.webp" alt="GINZA SIX" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">GINZA SIX</div><div class="spot-body"><div class="spot-num">SPOT 12 — 리테일</div><h4>GINZA SIX</h4><p>일본 최대 규모 럭셔리 쇼핑 복합시설. 건축·아트 설치·루프탑 가든 등 문화 공간형.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Ginza+Six+Tokyo" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot12')">&#128172; 후기 <span class="comment-count" id="cnt-spot12">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot13')"><img class="spot-img" src="https://i.ibb.co/0RHtxrcY/13.webp" alt="MUJI" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">MUJI 긴자</div><div class="spot-body"><div class="spot-num">SPOT 13 — 리테일</div><h4>MUJI 긴자</h4><p>무인양품 세계 최대 규모 플래그십 스토어. 라이프스타일 브랜드의 공간 철학.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.app.goo.gl/ETQSSqfarkv8whwXA" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot13')">&#128172; 후기 <span class="comment-count" id="cnt-spot13">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot14')"><img class="spot-img" src="https://i.ibb.co/bMTq7HNb/14.webp" alt="Itoya" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">Itoya 긴자</div><div class="spot-body"><div class="spot-num">SPOT 14 — 리테일</div><h4>Itoya 긴자</h4><p>100년 이상 역사의 문구 전문 플래그십. 콘텐츠 기반 리테일 전략.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Itoya+Ginza+Tokyo" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot14')">&#128172; 후기 <span class="comment-count" id="cnt-spot14">0</span></button></div></div></div>
+  </div>
+
+  <div class="day-section-label">
+    <div class="day-badge">DAY 4 · 4월 17일 (금)</div>
+    <div class="day-title">Brand Experience &amp; Return Day</div>
+    <hr>
+  </div>
+  <div class="spot-grid">
+    <div class="spot-card" onclick="openModal('spot15')"><img class="spot-img" src="https://i.ibb.co/R4JcJNT6/15.png" alt="갤럭시" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">갤럭시 하라주쿠</div><div class="spot-body"><div class="spot-num">SPOT 15 — 체험마케팅</div><h4>갤럭시 하라주쿠</h4><p>삼성전자 글로벌 체험형 플래그십. 인터랙티브 기술과 콘텐츠를 활용한 브랜드 경험.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Galaxy+Harajuku" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot15')">&#128172; 후기 <span class="comment-count" id="cnt-spot15">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot16')"><img class="spot-img" src="https://i.ibb.co/FbrqwLQr/16.webp" alt="하라카도" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">하라카도</div><div class="spot-body"><div class="spot-num">SPOT 16 — 체험마케팅</div><h4>하라카도</h4><p>2024년 개장 크리에이티브 복합문화 상업시설. Z세대 타겟 라이프스타일 플랫폼.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Harakado+Tokyu+Plaza+Harajuku" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot16')">&#128172; 후기 <span class="comment-count" id="cnt-spot16">0</span></button></div></div></div>
+    <div class="spot-card" onclick="openModal('spot17')"><img class="spot-img" src="https://i.ibb.co/Ngq9sWWX/17.jpg" alt="오모테산도" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="spot-img-ph" style="display:none">오모테산도 힐즈</div><div class="spot-body"><div class="spot-num">SPOT 17 — 건축브랜딩</div><h4>오모테산도 힐즈</h4><p>안도 다다오 설계. 나선형 동선(spiral ramp) 체험. 건축 자체가 브랜드 경험.</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="spot-link" href="https://maps.google.com/?q=Omotesando+Hills+Tokyo" target="_blank" onclick="event.stopPropagation()">&#128205; 지도</a><button class="comment-btn" onclick="event.stopPropagation();openModal('spot17')">&#128172; 후기 <span class="comment-count" id="cnt-spot17">0</span></button></div></div></div>
+  </div>
+</section>
+
+<section class="section" id="flight">
+  <div class="sec-label">TRAVEL INFO</div>
+  <div class="sec-title">항공 · 숙박</div>
+  <div class="sec-bar"></div>
+  <div class="flight-wrap">
+    <div class="flight-card"><div class="dir">DEPARTURE</div><div class="flight-cities">GMP <span class="flight-arr">→</span> HND</div><div class="flight-info">4월 14일 | 08:00 → 10:15</div><div class="flight-no">JAL JL90</div></div>
+    <div class="flight-card"><div class="dir">RETURN</div><div class="flight-cities">HND <span class="flight-arr">→</span> GMP</div><div class="flight-info">4월 17일 | 18:55 → 21:15</div><div class="flight-no">JAL JL95</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+    <div style="border:1px solid #ebebeb;border-radius:14px;padding:1.2rem 1.4rem"><div style="font-size:10px;font-weight:700;letter-spacing:.1em;color:#999;margin-bottom:.5rem">HOTEL — DAY 1</div><div style="font-size:15px;font-weight:800;color:#111;margin-bottom:4px">도쿄돔 호텔</div><div style="font-size:12px;color:#888;margin-bottom:8px;line-height:1.5">1-3-61 Koraku, Bunkyo City, Tokyo</div><a href="https://maps.google.com/?q=Tokyo+Dome+Hotel" target="_blank" style="font-size:11px;font-weight:700;color:#29A8E0;text-decoration:none;border:1px solid #29A8E0;padding:4px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:4px">&#128205; Google Maps</a></div>
+    <div style="border:1px solid #ebebeb;border-radius:14px;padding:1.2rem 1.4rem"><div style="font-size:10px;font-weight:700;letter-spacing:.1em;color:#999;margin-bottom:.5rem">HOTEL — DAY 2·3</div><div style="font-size:15px;font-weight:800;color:#111;margin-bottom:4px">Hotel Chinzanso Tokyo</div><div style="font-size:12px;color:#888;margin-bottom:8px;line-height:1.5">2-10-8 Sekiguchi, Bunkyo City, Tokyo</div><a href="https://maps.google.com/?q=Hotel+Chinzanso+Tokyo" target="_blank" style="font-size:11px;font-weight:700;color:#29A8E0;text-decoration:none;border:1px solid #29A8E0;padding:4px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:4px">&#128205; Google Maps</a></div>
+  </div>
+</section>
+
+<footer>
+  <strong>Cheil Worldwide — 2026 협력사 도쿄 연수 프로그램</strong><br>
+  <span style="margin-top:4px;display:inline-block">본 페이지는 내부 안내용입니다</span>
+</footer>
+
+<!-- 댓글 모달 -->
+<div class="modal-overlay" id="commentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">방문 후기</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-spot-info">
+        <img class="modal-spot-img" id="modal-img" src="" alt="">
+        <div><div class="modal-spot-num" id="modal-num"></div><div class="modal-spot-name" id="modal-name"></div></div>
+      </div>
+
+      <div class="comment-form">
+        <div class="form-title">후기 작성 <span>필수 입력</span></div>
+        <div class="form-row">
+          <input class="form-input" id="inp-org" placeholder="소속 (필수)" maxlength="30">
+          <input class="form-input" id="inp-name" placeholder="이름 (필수)" maxlength="20">
+          <input class="form-input" id="inp-role" placeholder="직함 (필수)" maxlength="20">
+        </div>
+        <textarea class="form-textarea" id="inp-text" placeholder="방문 후기, 인사이트, 소감 등을 자유롭게 작성해주세요." maxlength="500"></textarea>
+        <label class="form-file-label">
+          📷 사진 첨부 (최대 3장)
+          <input class="form-file" id="inp-file" type="file" accept="image/*" multiple onchange="previewFiles(this)">
+        </label>
+        <div class="form-preview" id="file-preview"></div>
+        <div id="form-error" style="font-size:12px;color:#e74c3c;margin-bottom:8px;display:none"></div>
+        <button class="submit-btn" id="submit-btn" onclick="submitComment()">후기 등록하기</button>
+      </div>
+
+      <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:12px" id="comment-count-label">등록된 후기</div>
+      <div class="loading-comments" id="loading-msg">후기를 불러오는 중...</div>
+      <div class="comments-list" id="comments-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 이미지 전체화면 -->
+<div class="img-overlay" id="imgOverlay" onclick="this.classList.remove('open')">
+  <img id="overlay-img" src="" alt="">
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+const spots = {
+  spot01:{num:'SPOT 01',name:'다카나와 게이트웨이 시티',img:'https://i.ibb.co/bMgW2xN2/01.jpg'},
+  spot02:{num:'SPOT 02',name:'다이칸야마 T사이트',img:'https://i.ibb.co/6RtP8Vkx/02.jpg'},
+  spot03:{num:'SPOT 03',name:'시부야 미야시타 파크',img:'https://i.ibb.co/3mFPnvZs/03.webp'},
+  spot04:{num:'SPOT 04',name:'도쿄돔시티',img:'https://i.ibb.co/tpdHj0Vg/04.jpg'},
+  spot05:{num:'SPOT 05',name:'AI EXPO TOKYO 2026',img:'https://i.ibb.co/PvVY9zY1/05.jpg'},
+  spot06:{num:'SPOT 06',name:'Miraikan 국립 미래과학관',img:'https://i.ibb.co/6RrBcCn4/06.webp'},
+  spot07:{num:'SPOT 07',name:'21_21 DESIGN SIGHT',img:'https://i.ibb.co/5WGCY7g9/07.webp'},
+  spot08:{num:'SPOT 08',name:'국립신미술관',img:'https://i.ibb.co/rRJ89RjP/08.jpg'},
+  spot09:{num:'SPOT 09',name:'teamLab Borderless',img:'https://i.ibb.co/wNrt1Npt/09.jpg'},
+  spot10:{num:'SPOT 10',name:'아자부다이 힐즈',img:'https://i.ibb.co/7JLbQM6J/10.avif'},
+  spot11:{num:'SPOT 11',name:'긴자 아트 아쿠아리움',img:'https://i.ibb.co/zhgF5mgD/11.png'},
+  spot12:{num:'SPOT 12',name:'GINZA SIX',img:'https://i.ibb.co/gZZjB84r/12.webp'},
+  spot13:{num:'SPOT 13',name:'MUJI 긴자',img:'https://i.ibb.co/0RHtxrcY/13.webp'},
+  spot14:{num:'SPOT 14',name:'Itoya 긴자',img:'https://i.ibb.co/bMTq7HNb/14.webp'},
+  spot15:{num:'SPOT 15',name:'갤럭시 하라주쿠',img:'https://i.ibb.co/R4JcJNT6/15.png'},
+  spot16:{num:'SPOT 16',name:'하라카도',img:'https://i.ibb.co/FbrqwLQr/16.webp'},
+  spot17:{num:'SPOT 17',name:'오모테산도 힐즈',img:'https://i.ibb.co/Ngq9sWWX/17.jpg'},
+};
+
+// Firebase
+const _fbApp = firebase.initializeApp({
+  apiKey:"AIzaSyCLJY4l8tFBl_bYgTHF20FDadjMDN6Z70s",
+  authDomain:"cheil-japan-2026-1.firebaseapp.com",
+  projectId:"cheil-japan-2026-1",
+  storageBucket:"cheil-japan-2026-1.firebasestorage.app",
+  messagingSenderId:"187341576421",
+  appId:"1:187341576421:web:d306c1bc7bf3896c3bdc0c"
+});
+const _db = firebase.firestore();
+
+let curSpot = null;
+let fileDataUrls = [];
+
+function showDay(idx,btn){
+  document.querySelectorAll('.day-panel').forEach((p,i)=>p.classList.toggle('on',i===idx));
+  document.querySelectorAll('.day-btn').forEach((b,i)=>b.classList.toggle('on',i===idx));
+}
+
+async function openModal(spotId) {
+  curSpot = spotId;
+  const s = spots[spotId];
+  document.getElementById('modal-title').textContent = s.name + ' — 방문 후기';
+  document.getElementById('modal-num').textContent = s.num;
+  document.getElementById('modal-name').textContent = s.name;
+  const mImg = document.getElementById('modal-img');
+  mImg.src = s.img;
+  mImg.onerror = () => { mImg.style.display='none'; };
+  document.getElementById('inp-org').value='';
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-role').value='';
+  document.getElementById('inp-text').value='';
+  document.getElementById('file-preview').innerHTML='';
+  document.getElementById('form-error').style.display='none';
+  fileDataUrls=[];
+  document.getElementById('commentModal').classList.add('open');
+  await loadComments(spotId);
+}
+
+function closeModal(){
+  document.getElementById('commentModal').classList.remove('open');
+  curSpot=null;
+}
+
+document.getElementById('commentModal').addEventListener('click',function(e){
+  if(e.target===this) closeModal();
+});
+
+function previewFiles(input) {
+  const files = Array.from(input.files).slice(0,3);
+  const preview = document.getElementById('file-preview');
+  preview.innerHTML='';
+  fileDataUrls=[];
+  files.forEach(f=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      fileDataUrls.push(e.target.result);
+      const img=document.createElement('img');
+      img.src=e.target.result;
+      preview.appendChild(img);
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+async function submitComment() {
+  const org=document.getElementById('inp-org').value.trim();
+  const name=document.getElementById('inp-name').value.trim();
+  const role=document.getElementById('inp-role').value.trim();
+  const text=document.getElementById('inp-text').value.trim();
+  const errEl=document.getElementById('form-error');
+
+  if(!org||!name||!role){
+    errEl.textContent='소속, 이름, 직함은 필수 입력 항목입니다.';
+    errEl.style.display='block';
+    return;
+  }
+  errEl.style.display='none';
+
+  const btn=document.getElementById('submit-btn');
+  btn.disabled=true;
+  btn.textContent='등록 중...';
+
+  try {
+    await _db.collection('comments').add({
+      spotId: curSpot,
+      org, name, role,
+      text: text||'',
+      imgs: fileDataUrls,
+      date: new Date().toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    document.getElementById('inp-org').value='';
+    document.getElementById('inp-name').value='';
+    document.getElementById('inp-role').value='';
+    document.getElementById('inp-text').value='';
+    document.getElementById('file-preview').innerHTML='';
+    try{ document.getElementById('inp-file').value=''; }catch(e){}
+    fileDataUrls=[];
+
+    await loadComments(curSpot);
+  } catch(e){
+    errEl.textContent='등록 오류: ' + (e.message||e);
+    errEl.style.display='block';
+  }
+
+  btn.disabled=false;
+  btn.textContent='후기 등록하기';
+}
+
+async function loadComments(spotId) {
+  const listEl=document.getElementById('comments-list');
+  const loadEl=document.getElementById('loading-msg');
+  const labelEl=document.getElementById('comment-count-label');
+  listEl.innerHTML='';
+  loadEl.style.display='block';
+
+  const key=`comments-${spotId}`;
+  let comments=[];
+  try{
+    const res=await window.storage.get(key,true);
+    if(res && res.value) comments=JSON.parse(res.value);
+  }catch(e){ comments=[]; }
+
+  loadEl.style.display='none';
+  labelEl.textContent=`등록된 후기 (${comments.length}건)`;
+
+  if(comments.length===0){
+    listEl.innerHTML='<div class="no-comments">아직 등록된 후기가 없습니다.<br>첫 번째 후기를 남겨보세요!</div>';
+    return;
+  }
+
+  updateCount(spotId,comments.length);
+  comments.forEach(c=>{
+    const el=document.createElement('div');
+    el.className='comment-item';
+    const imgs=c.imgs&&c.imgs.length>0?`<div class="comment-imgs">${c.imgs.map(src=>`<img src="${src}" onclick="openImg('${src}')">`).join('')}</div>`:'';
+    el.innerHTML=`
+      <div class="comment-meta">
+        <span class="comment-org">${esc(c.org)}</span>
+        <span class="comment-name">${esc(c.name)}</span>
+        <span class="comment-title">${esc(c.role)}</span>
+        <span class="comment-date">${esc(c.date)}</span>
+      </div>
+      <div class="comment-text">${esc(c.text)}</div>
+      ${imgs}
+    `;
+    listEl.appendChild(el);
+  });
+}
+
+function updateCount(spotId,n){
+  const el=document.getElementById(`cnt-${spotId}`);
+  if(el) el.textContent=n;
+}
+
+function esc(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function openImg(src){
+  document.getElementById('overlay-img').src=src;
+  document.getElementById('imgOverlay').classList.add('open');
+}
+
+async function initCounts(){
+  for(const id of Object.keys(spots)){
+    try{
+      const res=await window.storage.get(`comments-${id}`,true);
+      if(res && res.value){
+        const arr=JSON.parse(res.value);
+        updateCount(id,arr.length);
+      }
+    }catch(e){}
+  }
+}
+initCounts();
+</script>
+</body>
+</html>
